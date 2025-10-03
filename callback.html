@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cloudbeds OAuth Callback</title>
+</head>
+<body>
+  <h2>Cloudbeds OAuth Redirect</h2>
+  <p id="msg">Waiting for code...</p>
+
+  <script>
+    // Parse query string from Cloudbeds redirect
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const error = params.get("error");
+
+    if (code) {
+      document.getElementById("msg").innerText = "Authorization Code: " + code;
+      // Optional: automatically copy to clipboard
+      navigator.clipboard.writeText(code);
+    } else if (error) {
+      document.getElementById("msg").innerText = "Error: " + error;
+    } else {
+      document.getElementById("msg").innerText = "No code found in redirect.";
+    }
+  </script>
+</body>
+</html>
